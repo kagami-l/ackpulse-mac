@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md)
 
-AckPulse brings notifications and permission approvals from Claude Code and Codex on your Mac to iPhone and Apple Watch. After the agent replies, you can also send it a message from iPhone or Apple Watch.
+AckPulse brings notifications and permission approvals from Claude Code and Codex on your Mac to iPhone and Apple Watch. From iPhone or Apple Watch you can also send follow-up instructions after the agent replies, and answer Claude Code's questions and plans.
 
 This repository publishes the Mac app's releases. Downloads, help and the recommended version are on [ackpulse.cc](https://ackpulse.cc/).
 
@@ -15,18 +15,19 @@ This repository publishes the Mac app's releases. Downloads, help and the recomm
 
 Download the signed and notarized Mac app from [ackpulse.cc](https://ackpulse.cc/). [Releases](../../releases) carry the same DMG files with their SHA-256 checksums. The iPhone app, with its optional Apple Watch app, is distributed through the App Store; see the website for availability.
 
-AckPulse 1.x on Mac, iPhone and Apple Watch can be mixed, with newer features limited by the older app; sending messages needs 1.1 or later on both iPhone and Mac. Mac and iPhone version numbers do not need to match; keep each app up to date. The 0.1.x beta builds are not compatible with 1.x; update every device to 1.x.
+AckPulse 1.x on Mac, iPhone and Apple Watch can be mixed, with newer features limited by the older app; sending messages needs 1.1 or later on both iPhone and Mac, and answering questions and plans, end-to-end encryption and pasting pairing info need 1.2 or later on both. Mac and iPhone version numbers do not need to match; keep each app up to date. The 0.1.x beta builds are not compatible with 1.x; update every device to 1.x.
 
 ## Install and connect
 
 1. Open the DMG, drag **AckPulse** into **Applications** and eject the disk image. Open AckPulse from Applications; do not run it from inside the DMG.
 2. On Mac, open **Devices → Add iPhone** and choose **Generate Pairing Code**.
-3. On iPhone, scan the QR code, or connect manually with the address, port and six-digit code shown on Mac. Allow Local Network access and Notifications; camera access is only needed for scanning.
-4. On Mac, add your working folder under **Projects** and connect Claude Code or Codex under **Integrations**, keeping **Active sessions and messages** on. For Codex, review and trust AckPulse's hooks in Codex when prompted, then check the integration status in AckPulse.
+3. On iPhone, tap **Scan QR Code** and scan the code shown on Mac. If you cannot scan, click **Copy Pairing Info** on Mac, then on iPhone tap **Paste Pairing Info**, paste it and tap **Connect and Pair**; pasting needs AckPulse 1.2 or later on both. Allow Local Network access and Notifications; camera access is only needed for scanning.
+4. On Mac, add your working folder under **Projects** and connect Claude Code or Codex under **Integrations**, keeping **Active sessions and messages** on and, for Claude Code, **Answer questions and confirm plans** ticked. For Codex, review and trust AckPulse's hooks in Codex when prompted, then check the integration status in AckPulse.
 5. Start a task in that folder. When the agent asks for permission, choose **Allow once** or **Deny** on iPhone or Apple Watch. Allowing may let the requested operation run on your Mac.
 6. After the agent replies, open the reply on iPhone or Apple Watch and send it one message, for example to run the tests again. You can send one message per reply, for a limited time after it.
+7. When Claude Code asks a question or presents a plan, answer on iPhone or Apple Watch: choose an option or write your own, tap **Approve plan**, or describe what to change and tap **Keep planning**.
 
-Claude's terminal prompt remains answerable during remote approval; the first answer wins. Codex waits for a remote answer first, then returns to its configured approval flow if no answer arrives in time. Answer questions and plans in the agent on your Mac.
+Claude's terminal prompt remains answerable during remote approval, and so do its questions and plans; the first answer wins. Codex waits for a remote answer first, then returns to its configured approval flow if no answer arrives in time. Answer Codex questions and plans in the agent on your Mac.
 
 ## Update
 
@@ -36,17 +37,20 @@ AckPulse 1.1.0 and earlier cannot update themselves, so install 1.1.1 or later b
 
 After updating, follow any prompts in **Integrations**: **Complete Approval Setup** for Claude, or **Complete Codex Setup** for Codex followed by trusting the updated hooks in Codex. If an agent still points to another copy of AckPulse, use **Review and Repair…** for Claude or **Repair Codex Connection** for Codex.
 
+After updating the Mac to 1.2, also do two things under **Integrations**. If **Active sessions and messages** was on for Claude Code, turn it off and on again, and run `/reload-plugins` in Claude Code sessions that are already open; otherwise messages cannot be sent. Tick **Answer questions and confirm plans** again; otherwise you get no alerts when Claude Code asks a question or presents a plan. Once your iPhone is on 1.2 as well, generate a new pairing code on the Mac, then open **Settings → Mac** on iPhone and tap **Scan Again to Enable Encryption**: the pairing you already have is not encrypted until you do.
+
 If AckPulse reports incompatible versions, update the app on the device it names. Re-pairing or clearing data does not fix a version mismatch.
 
 ## Troubleshooting
 
-- **Cannot connect:** check that AckPulse is running on Mac, Local Network access is allowed on iPhone, and both devices are on the same trusted network. Guest Wi-Fi, device isolation, VPN routing and firewalls can block the connection. Use manual connection with the address and port shown on Mac.
+- **Cannot connect:** check that AckPulse is running on Mac, Local Network access is allowed on iPhone, and both devices are on the same trusted network. Guest Wi-Fi, device isolation, VPN routing and firewalls can block the connection. If it still cannot connect, for example after the Mac joined another network, generate a new pairing code on the Mac and pair again from **Settings → Mac** on iPhone.
 - **No notifications:** allow Notifications, check Focus settings, then open AckPulse on iPhone and reconnect. Check the iPhone's push registration under **Devices** on Mac.
 - **No approval:** check the project and integration settings. The agent must actually be asking for permission. For Codex, also check hook trust and the remote approval wait time.
-- **Cannot send a message:** messages go to the session's latest reply, one per reply and for a limited time after it. Both iPhone and Mac need AckPulse 1.1 or later, with **Active sessions and messages** on in **Integrations**. If **Active session list** was on for Claude Code before 1.1, turn **Active sessions and messages** off and on again once.
+- **Cannot send a message:** messages go to the session's latest reply, one per reply and for a limited time after it. Both iPhone and Mac need AckPulse 1.1 or later, with **Active sessions and messages** on in **Integrations**. From AckPulse for Mac 1.2, messages to Claude Code need Claude Code 2.1.302 or later. If you see **This session can't take a message right now**, run `/reload-plugins` in that session; if the Mac was updated from an earlier version, also turn **Active sessions and messages** off and on again once.
+- **Cannot answer a question or plan:** answering needs AckPulse 1.2 or later on both iPhone and Mac, with **Answer questions and confirm plans** ticked for Claude Code in **Integrations**; tick it again after updating the Mac. Some questions arrive as an alert only, without options; answer those on the Mac.
 - **Switch Mac:** use **Settings → Mac** on iPhone to change Mac or remove pairing. **Forget Previous Mac and Continue** clears only the iPhone side; remove that iPhone under **Devices** on the old Mac when it is available.
 
-Use AckPulse only on a trusted network: local traffic uses unencrypted HTTP. Notifications depend on connectivity and system delivery. Approvals need a live request and a connection to the paired Mac; old notifications cannot approve an ended request.
+With AckPulse 1.2 or later on both iPhone and Mac, a new pairing is end-to-end encrypted. A pairing made before the update is encrypted only after you scan again, and a pairing with an earlier version on either side is not encrypted, so pair and use AckPulse only on a trusted network. Encryption does not change where AckPulse works: details, approvals, messages and answers still need both devices on the same local network. Notifications depend on connectivity and system delivery. Approvals need a live request and a connection to the paired Mac; old notifications cannot approve an ended request.
 
 ## Support and privacy
 
