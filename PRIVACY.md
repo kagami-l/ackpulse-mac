@@ -4,7 +4,7 @@
 
 > This is a copy of the privacy policy published at [ackpulse.cc/privacy](https://ackpulse.cc/privacy/). If the two differ, the website version applies.
 
-**Last updated: November 28, 2026**
+**Last updated: December 6, 2026**
 
 This policy covers the AckPulse apps for Mac, iPhone and Apple Watch. “We” means the developer of AckPulse, the seller shown for AckPulse on the App Store. Contact: [hi@ackpulse.cc](mailto:hi@ackpulse.cc).
 
@@ -21,7 +21,7 @@ AckPulse stores project paths, commands and event details (including Agent repli
 
 When **Active sessions and messages** is turned on in the Mac's **Integrations** page, your Mac reads session titles, short prompt summaries, project paths and status from your Agents to show active sessions and to tell which sessions can take a message. This list is kept only in memory and shared only with paired devices. When your Mac saves a record, such as an approval or a reply, it also stores the session's title at that moment, which may be a prompt summary, with the record.
 
-After an Agent replies, you can send one message to that session from your iPhone or Apple Watch, and when Claude Code asks you a question or presents a plan, you can answer from your iPhone or Apple Watch. Messages and answers (the options you choose, the text you enter and your decision on a plan) go over your local network to your Mac, which passes them to the Agent session on that Mac; those from Apple Watch go through your iPhone. They never appear in push or system notifications. Dictation on Apple Watch is handled by watchOS; AckPulse receives only the text and does not request microphone permission. Once a message or answer reaches the session, the Agent handles it like anything you type in the terminal, under its own rules and privacy policy.
+After an Agent replies, you can send one message to that session from your iPhone or Apple Watch, and when Claude Code or OpenCode asks you a question, or Claude Code presents a plan, you can answer from your iPhone or Apple Watch. Messages and answers (the options you choose, the text you enter and your decision on a plan) go over your local network to your Mac, which passes them to the Agent session on that Mac; those from Apple Watch go through your iPhone. They never appear in push or system notifications. Dictation on Apple Watch is handled by watchOS; AckPulse receives only the text and does not request microphone permission. Once a message or answer reaches the session, the Agent handles it like anything you type in the terminal, under its own rules and privacy policy.
 
 Your iPhone retrieves details from your Mac and sends it approval decisions, messages and answers over the local network; this traffic does not pass through our servers. With AckPulse 1.2 or later on both iPhone and Mac, a new pairing is end-to-end encrypted, and the keys are stored only on those two devices, so we cannot read the traffic. A pairing made before the update is encrypted only after you scan your Mac's code again on iPhone. Traffic of an unencrypted pairing can be read by other devices on the same network, so pair and use AckPulse only on a trusted network.
 

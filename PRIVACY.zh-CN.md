@@ -4,7 +4,7 @@
 
 > 本文是官网[隐私政策](https://ackpulse.cc/zh-cn/privacy/)的副本，两者不一致时以官网为准。
 
-**最后更新：2026 年 11 月 28 日**
+**最后更新：2026 年 12 月 6 日**
 
 本政策适用于 AckPulse 的 Mac、iPhone 与 Apple Watch App。本政策中的“我们”指 AckPulse 的开发者，即 App Store 中 AckPulse 显示的卖家。联系邮箱：[hi@ackpulse.cc](mailto:hi@ackpulse.cc)。
 
@@ -21,7 +21,7 @@ AckPulse 的设计原则是让你的工作内容留在自己的设备上：
 
 在 Mac 的“集成”页打开“活跃会话与发送消息”后，Mac 从本机 Agent 读取会话标题、简短提示词摘要、项目路径和状态，用于显示活跃会话并判断哪些会话可以接收消息。这份名单只在内存中保存，只分享给已配对设备。Mac 保存审批、回复等记录时，会把当时的会话标题（可能是提示词摘要）一并写入记录。
 
-Agent 回复后，你可以从 iPhone 或 Apple Watch 给这个会话发一条消息；Claude Code 向你提问或提交计划时，你也可以在 iPhone 或 Apple Watch 上回答。消息和回答（你选择的选项、填写的文字和对计划的决定）经局域网交给 Mac，再由 Mac 交给本机的 Agent 会话；Apple Watch 上的消息和回答经 iPhone 转发。它们不会出现在推送或系统通知中。Apple Watch 上的听写由 watchOS 完成，AckPulse 只收到文字，不申请麦克风权限。消息和回答进入会话后，和你在终端输入的内容一样，由 Agent 按其自身的规则与隐私政策处理。
+Agent 回复后，你可以从 iPhone 或 Apple Watch 给这个会话发一条消息；Claude Code 或 OpenCode 向你提问、Claude Code 提交计划时，你也可以在 iPhone 或 Apple Watch 上回答。消息和回答（你选择的选项、填写的文字和对计划的决定）经局域网交给 Mac，再由 Mac 交给本机的 Agent 会话；Apple Watch 上的消息和回答经 iPhone 转发。它们不会出现在推送或系统通知中。Apple Watch 上的听写由 watchOS 完成，AckPulse 只收到文字，不申请麦克风权限。消息和回答进入会话后，和你在终端输入的内容一样，由 Agent 按其自身的规则与隐私政策处理。
 
 iPhone 通过局域网直接从 Mac 获取详情，并向 Mac 发送审批决定、消息和回答，这些通信不经过我们的服务器。iPhone 和 Mac 都是 1.2 或更高版本时，新建的配对端到端加密，密钥只保存在这两台设备上，我们无法读取通信内容。更新前建立的配对要在 iPhone 上重新扫码后才加密。未加密配对的通信可能被同一网络中的其他设备读取，请只在可信网络中配对和使用。
 
