@@ -15,7 +15,7 @@ AckPulse 将 Mac 上 Claude Code、Codex 和 OpenCode 的通知与权限审批�
 
 从[官网](https://ackpulse.cc/zh-cn/)下载已签名并公证的 Mac App；[Releases](../../releases) 提供相同的 DMG 及其 SHA-256 校验值。iPhone App（含可选的 Apple Watch App）通过 App Store 分发，可用情况见官网。
 
-Mac、iPhone 与 Apple Watch 上的 AckPulse 1.x 可以混用，新功能受较旧一端能力限制；发消息需要 iPhone 和 Mac 都是 1.1 或更高版本，回答提问和计划、端到端加密、粘贴配对信息需要两端都是 1.2 或更高版本。OpenCode 需要 Mac 是 1.3 或更高版本；iPhone 和 Apple Watch 还是 1.2 时也能配合它使用，只是名称显示为 `opencode`。Mac 与 iPhone 的版本号不必相同，各自保持最新即可。0.1.x 测试版与 1.x 不兼容，请将所有设备更新到 1.x。
+Mac、iPhone 与 Apple Watch 上的 AckPulse 1.x 可以混用，新功能受较旧一端能力限制；发消息需要 iPhone 和 Mac 都是 1.1 或更高版本，回答提问和计划、端到端加密、粘贴配对信息需要两端都是 1.2 或更高版本。OpenCode 需要 Mac 是 1.3 或更高版本；iPhone 和 Apple Watch 还是 1.2 时也能配合它使用，只是名称显示为 `opencode`。Apple Watch 的“待回答”卡片需要 iPhone 和 Mac 都是 1.4 或更高版本，选项多于四个的提问需要 Mac 是 1.4 或更高版本。Mac 与 iPhone 的版本号不必相同，各自保持最新即可。0.1.x 测试版与 1.x 不兼容，请将所有设备更新到 1.x。
 
 ## 安装与连接
 
@@ -25,7 +25,7 @@ Mac、iPhone 与 Apple Watch 上的 AckPulse 1.x 可以混用，新功能受较�
 4. 在 Mac“项目”页添加工作文件夹，在“集成”页连接 Claude Code、Codex 或 OpenCode，保持“活跃会话与发送消息”开启，Claude Code 另外保持勾选“回答提问和确认计划”。Codex 还需按提示在 Codex 中审阅并信任 AckPulse Hook，再回到 AckPulse 检查状态。OpenCode 要先在 Mac 上启动 OpenCode 2，再打开“连接 OpenCode”；AckPulse 不在 OpenCode 里安装任何东西。
 5. 在该文件夹中开始任务。当 agent 请求权限时，在 iPhone 或 Watch 选择“允许一次”或“拒绝”。允许可能让对应操作在 Mac 执行。
 6. agent 回复后，在 iPhone 或 Watch 上打开这条回复，可以给它发一条消息，比如让它再跑一次测试。每条回复之后限时可发一条。
-7. Claude Code 或 OpenCode 向你提问、Claude Code 提交计划时，在 iPhone 或 Watch 上回答：选择选项或在“其他”里自己写，点“批准计划”，或写下想改的地方后点“继续规划”。
+7. Claude Code 或 OpenCode 向你提问、Claude Code 提交计划时，在 iPhone 或 Watch 上回答：选择选项或在“其他”里自己写，点“批准计划”，或写下想改的地方后点“继续规划”。等你回答的提问和计划列在 iPhone 的“待处理”里，以及 Apple Watch 首页的“待回答”卡片里。
 
 审批期间 Claude 的终端提示仍可回答，提问和计划也一样，先到的回答生效。Codex 会先等待远端回答，超时后交回其原有审批流程。Codex 的提问和计划需回到 Mac 上的 agent 作答。OpenCode 在 Mac 上的提示也照常可以回答，先到的回答生效。用 `--standalone` 启动或连接到其他服务器的 OpenCode 会话不会显示。
 
@@ -36,6 +36,8 @@ Mac、iPhone 与 Apple Watch 上的 AckPulse 1.x 可以混用，新功能受较�
 1.1.0 及更早的版本不能自己更新，需要手动安装一次 1.1.1 或更新的版本；App 内更新反复失败时也按这个步骤：先处理完等待中的审批，从菜单选择“退出 AckPulse”；关闭窗口不会退出服务。用新 DMG 中的 App 替换“应用程序”中的 AckPulse，推出映像后重新打开。两种方式都会保留配对、项目、偏好和历史。
 
 更新后查看“集成”页的提示：Claude 点击“完成审批配置”；Codex 点击“完成 Codex 配置”，再在 Codex 中信任更新后的 Hook。如果 agent 仍指向另一份 AckPulse，Claude 使用“检查并修复…”，Codex 使用“修复 Codex 连接”。
+
+从 1.3 升级到 1.4 不用重新设置。Apple Watch 首页的“待回答”卡片要 Mac 也升级到 1.4。
 
 从 1.2 升级到 1.3 不用重新设置：Claude Code 和 Codex 照常工作，OpenCode 默认不连接，要用时打开“连接 OpenCode”。
 
@@ -50,7 +52,7 @@ Mac 从 1.2 之前的版本升级后，还要在“集成”页做两件事。�
 - **没有通知：** 允许通知并检查专注模式，再打开 iPhone App 重新连接；在 Mac“设备”页检查该 iPhone 的推送登记。
 - **没有审批：** 检查项目与集成设置，确认 agent 确实正在请求权限；Codex 还需检查 Hook 信任状态及远程等待时间。OpenCode 只在它自己的规则要求时才请求权限，默认规则下几乎全部直接放行，所以很少或完全看不到审批是正常的。
 - **发不了消息：** 消息只能发在会话最新一条回复上，每条回复之后限时一条。iPhone 与 Mac 都需要 1.1 或更高版本，并在“集成”页开启“活跃会话与发送消息”。Mac 版从 1.2 起，发给 Claude Code 的消息需要 Claude Code 2.1.302 或更高版本。提示“这个会话现在接收不了消息”时，先在这个会话里运行 `/reload-plugins`；Mac 是从更早的版本升级的，还要把“活跃会话与发送消息”关掉再打开一次。
-- **回答不了提问或计划：** iPhone 与 Mac 都需要 1.2 或更高版本，并在“集成”页为 Claude Code 勾选“回答提问和确认计划”；Mac 从 1.2 之前的版本升级后要重新勾选。OpenCode 的提问需要 Mac 是 1.3 或更高版本，并在 OpenCode 下勾选“回答提问”。有些提问只有提醒、没有选项，请回到 Mac 上回答。
+- **回答不了提问或计划：** iPhone 与 Mac 都需要 1.2 或更高版本，并在“集成”页为 Claude Code 勾选“回答提问和确认计划”；Mac 从 1.2 之前的版本升级后要重新勾选。OpenCode 的提问需要 Mac 是 1.3 或更高版本，并在 OpenCode 下勾选“回答提问”；选项多于四个的提问要 Mac 是 1.4 或更高版本。有些提问只有提醒、没有选项，请回到 Mac 上回答。
 - **更换 Mac：** 在 iPhone“设置 → Mac”更换或移除配对。“在本机忘记旧 Mac 并继续”只清除 iPhone 一侧；旧 Mac 可用时，请在其“设备”页移除该 iPhone。
 
 iPhone 和 Mac 都是 1.2 或更高版本时，新建的配对端到端加密。更新前建立的配对重新扫码后才加密，任一端是旧版本时配对不加密，所以请只在可信网络配对和使用。加密不改变使用条件：详情、审批、消息和回答仍需要两端在同一局域网。通知受网络和系统投递影响；审批需要仍有效的请求及与配对 Mac 的连接，旧通知不能批准已结束请求。
